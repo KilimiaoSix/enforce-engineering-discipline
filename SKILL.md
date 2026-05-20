@@ -1,6 +1,7 @@
 ---
 name: enforce-engineering-discipline
 description: OpenSpec-first disciplined software engineering workflow for Codex and Claude Code. Use when implementing features, fixing bugs, refactoring, adding modules, reviewing changes, writing tests, validating Spec/OpenSpec changes, or synchronizing engineering documentation. Prefer OpenSpec as the source of truth for proposals, specs, designs, tasks, and acceptance criteria; if OpenSpec is unavailable, recommend installing it, then use the bundled manual Spec fallback to maintain equivalent process files. Do not use for one-line edits, pure Q&A, formatting-only changes, or copy edits.
+allowed-tools: Bash(openspec:*), Bash(git:*), Bash(rg:*), Bash(find:*), Bash(sed:*), Bash(awk:*), Bash(mkdir:*), Bash(cp:*), Bash(mv:*), Bash(rsync:*), Read, Edit, Write, Grep, Glob
 ---
 
 # Enforce Engineering Discipline
@@ -16,6 +17,18 @@ Use this skill to replace "find a nearby file, make a minimal patch, finish" wit
 7. Keep Spec/OpenSpec and supporting documentation in sync.
 
 Do not claim full understanding until the relevant files, callers, callees, base types, framework constraints, and project standards have been inspected.
+
+## Trigger / When-to-use
+
+Use this skill when a task is non-trivial and affects behavior, architecture, data, tests, review outcome, or engineering documentation:
+
+- Implementing a feature, bug fix, refactor, module addition, API change, data change, or workflow change.
+- Reviewing a PR, working tree, or named Spec/OpenSpec change.
+- Writing tests or validating behavior against requirements and scenarios.
+- Creating or updating proposal, design, specs, tasks, work logs, test reports, review reports, or architecture notes.
+- Recovering a task when OpenSpec is missing by recommending installation, then using manual Spec fallback if needed.
+
+Do not use this skill for one-line obvious fixes, formatting-only changes, copy edits, or pure Q&A with no implementation or process-file change.
 
 ## Dispatch
 
@@ -76,3 +89,66 @@ For a new project, recommend installing and initializing OpenSpec first. If that
 - Do not do unrelated cleanup or opportunistic refactors.
 - Do not approve a review because only pure-function tests pass; verify the real path that matters.
 - Do not leave code, Spec/OpenSpec specs, and supporting documentation describing different behavior.
+
+## Examples
+
+Example: feature implementation
+
+```text
+User: Add team-level image generation quota.
+Agent: Use this skill, create/select a Spec/OpenSpec change, write proposal/spec/design/tasks, inspect related quota code, implement only listed tasks, validate scenarios, update task checkboxes and reports.
+```
+
+Example: bug fix
+
+```text
+User: Fix storage usage showing 0 for paid members.
+Agent: Use this skill, bind to a change, add a requirement/scenario reproducing the value-semantics bug, trace callers and persistence code, fix the bug, run real-path validation, and mark the task complete only after validation.
+```
+
+Example: OpenSpec unavailable
+
+```text
+User: Refactor dashboard sync error handling, but OpenSpec is not installed.
+Agent: Recommend installing OpenSpec. If unavailable, use `references/spec-fallback.md` and create `openspec/changes/<change>/proposal.md`, `design.md`, `tasks.md`, and `specs/<capability>/spec.md` before editing code.
+```
+
+Example: review
+
+```text
+User: Review this branch before merge.
+Agent: Use this skill, load the active Spec/OpenSpec artifacts, map Requirement -> Scenario -> Task -> Code path -> Test/check, then report findings by severity.
+```
+
+## References / See Also
+
+Bundled references:
+
+- `references/openspec-governance.md` - OpenSpec-first workflow, CLI usage, validation, and archive rules.
+- `references/spec-standards.md` - Complete proposal/spec/design/tasks authoring standard.
+- `references/spec-fallback.md` - Manual Spec fallback when OpenSpec is unavailable.
+- `references/development-workflow.md` - Implementation workflow and layering discipline.
+- `references/review-workflow.md` - Review workflow and report structure.
+- `references/testing-workflow.md` - Real-path testing and Spec/OpenSpec coverage mapping.
+- `references/documentation-sync.md` - Supporting documentation and report sync rules.
+- `assets/project-doc-template/` - Optional supporting documentation template.
+
+Related skills:
+
+- `$openspec-propose` - create proposal, design, specs, and tasks for a new change.
+- `$openspec-apply-change` - implement tasks from an OpenSpec change.
+- `$openspec-verify-change` - verify implementation against specs, design, and tasks.
+- `$openspec-archive-change` - archive completed changes and sync specs.
+- `$skill-creator` - maintain this skill's structure and validation.
+
+External references:
+
+- OpenSpec GitHub: https://github.com/Fission-AI/OpenSpec
+- OpenSpec specification format: https://thedocs.io/openspec/concepts/spec-format/
+- Public skill repository: https://github.com/KilimiaoSix/enforce-engineering-discipline
+
+Tool and integration notes:
+
+- Primary CLI integration: `openspec`.
+- Optional Git/GitHub integration for publishing changes: `git`, `gh`, or the GitHub MCP server when available.
+- No mandatory MCP server is required to use this skill; repository files remain the source of truth.
